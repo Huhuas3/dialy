@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn Tập Cuối Kì 1 Địa Lí 12 - Năm học 2026-2027</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN cho biểu đồ -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+    }
+    /* Tùy chỉnh thanh cuộn */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .nav-btn-active {
+      background-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- HEADER & TOOLBAR -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">Ôn Tập Cuối Kì 1 Địa Lí 12</h1>
+            <p class="text-xs sm:text-sm text-slate-500">Năm học 2026 - 2027 • 58 câu hỏi chuẩn cấu trúc mới</p>
+          </div>
+        </div>
+
+        <!-- Timer & Quick Controls -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- Đồng hồ -->
+          <div class="flex items-center bg-slate-100 border border-slate-200 rounded-xl px-3 py-1.5 gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timer-display" class="font-mono font-bold text-sm text-slate-800 w-12 text-center">00:00</span>
+            <button id="timer-toggle" title="Tạm dừng / Tiếp tục" class="p-1 hover:bg-slate-200 rounded-lg text-slate-600 transition">
+              <svg id="timer-icon-pause" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <svg id="timer-icon-play" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </button>
+            <button id="timer-reset" title="Đặt lại đồng hồ" class="p-1 hover:bg-slate-200 rounded-lg text-slate-600 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Toggle Hiện đáp án ngay -->
+          <label class="flex items-center gap-2 cursor-pointer bg-slate-100 border border-slate-200 rounded-xl px-3 py-1.5 select-none hover:bg-slate-200/70 transition">
+            <input type="checkbox" id="instant-feedback-toggle" class="sr-only peer">
+            <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500 relative"></div>
+            <span class="text-xs sm:text-sm font-medium text-slate-700">Hiện đáp án ngay</span>
+          </label>
+
+          <!-- Nút Xáo trộn câu hỏi & Khôi phục thứ tự gốc -->
+          <div class="flex items-center gap-1.5">
+            <button id="btn-shuffle" type="button" title="Xáo trộn ngẫu nhiên thứ tự câu hỏi trong từng phần"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h4l3 7-3 7H4m16-14h-4l-3 7 3 7h4M16 4l4 4m0 0l-4 4m4-4h-1m-3 12l4-4m0 0l-4-4m4 4h-1" />
+              </svg>
+              <span>Xáo trộn câu hỏi</span>
+            </button>
+            <button id="btn-restore-order" type="button" title="Khôi phục thứ tự đề gốc"
+              class="hidden p-1.5 rounded-xl text-slate-600 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs chuyển đổi 4 chế độ -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-3 pt-1 no-scrollbar">
+        <button data-tab="all" class="tab-btn nav-btn-active whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition border border-transparent">
+          Tất cả (58 câu)
+        </button>
+        <button data-tab="part1" class="tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition border border-slate-200">
+          Phần I: Trắc nghiệm (40)
+        </button>
+        <button data-tab="part2" class="tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition border border-slate-200">
+          Phần II: Đúng/Sai (10)
+        </button>
+        <button data-tab="part3" class="tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition border border-slate-200">
+          Phần III: Trả lời ngắn (8)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- CỘT TRÁI: DANH SÁCH CÂU HỎI -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- Bảng kết quả sau khi nộp bài (ẩn mặc định) -->
+        <div id="result-banner" class="hidden bg-white rounded-2xl p-6 shadow-md border border-blue-100">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">Kết Quả Bài Làm</h2>
+              <p class="text-sm text-slate-500 mt-0.5">Chúc mừng bạn đã hoàn thành bài ôn tập!</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="text-right">
+                <span class="block text-xs text-slate-500 font-medium uppercase tracking-wider">Điểm số (thang 10)</span>
+                <span id="score-total-10" class="text-3xl font-extrabold text-blue-600">0.00</span>
+              </div>
+              <div class="h-12 w-12 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 font-bold text-lg border border-blue-100">
+                /10
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <p class="text-slate-500 font-medium">Phần I (Trắc nghiệm)</p>
+              <p class="text-lg font-bold text-slate-800 mt-1"><span id="score-p1-correct" class="text-emerald-600">0</span>/40 câu đúng</p>
+              <p class="text-xs text-slate-500" id="score-p1-pts">0.00 / 10 điểm</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <p class="text-slate-500 font-medium">Phần II (Đúng / Sai)</p>
+              <p class="text-lg font-bold text-slate-800 mt-1"><span id="score-p2-correct" class="text-emerald-600">0</span>/40 ý đúng</p>
+              <p class="text-xs text-slate-500" id="score-p2-pts">0.00 / 10 điểm</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <p class="text-slate-500 font-medium">Phần III (Trả lời ngắn)</p>
+              <p class="text-lg font-bold text-slate-800 mt-1"><span id="score-p3-correct" class="text-emerald-600">0</span>/8 câu đúng</p>
+              <p class="text-xs text-slate-500" id="score-p3-pts">0.00 / 10 điểm</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Container chứa các câu hỏi -->
+        <div id="questions-container" class="space-y-5"></div>
+
+        <!-- Nút Nộp bài & Làm lại ở cuối trang -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-sm text-slate-600">
+            Đã hoàn thành: <span id="footer-answered-count" class="font-bold text-blue-600">0</span> / <span id="footer-total-count" class="font-bold">58</span> câu
+          </div>
+          <div class="flex items-center gap-3 w-full sm:w-auto">
+            <button id="btn-reset-bottom" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-semibold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition border border-slate-200">
+              Làm lại
+            </button>
+            <button id="btn-submit-bottom" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-semibold text-sm bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-200 transition">
+              Nộp bài & Chấm điểm
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CỘT PHẢI: BẢNG ĐIỀU HƯỚNG CÂU HỎI (SIDEBAR) -->
+      <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-32">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-slate-900">Bảng tiến độ</h3>
+            <span id="sidebar-progress-text" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100">0/58 đã làm</span>
+          </div>
+
+          <!-- Progress bar -->
+          <div class="w-full bg-slate-100 rounded-full h-2 mb-4 overflow-hidden">
+            <div id="sidebar-progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <!-- Chú thích màu -->
+          <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 mb-4 pb-3 border-b border-slate-100">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-slate-100 border border-slate-300 inline-block"></span> Chưa làm</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-blue-500 inline-block"></span> Đã làm</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> Đúng</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-rose-500 inline-block"></span> Sai</span>
+          </div>
+
+          <!-- Navigation Grid -->
+          <div id="nav-grid-container" class="space-y-4 max-h-[50vh] overflow-y-auto pr-1"></div>
+
+          <!-- Actions -->
+          <div class="grid grid-cols-2 gap-2.5 mt-5 pt-4 border-t border-slate-100">
+            <button id="btn-submit-sidebar" class="col-span-2 w-full py-2.5 rounded-xl font-semibold text-sm bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-200 transition">
+              Nộp bài & Chấm điểm
+            </button>
+            <button id="btn-reset-sidebar" class="col-span-2 w-full py-2 rounded-xl font-semibold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition border border-slate-200">
+              Làm lại từ đầu
+            </button>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- MODAL XÁC NHẬN (Thay thế confirm/alert) -->
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 transform transition-all">
+      <h3 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">Xác nhận</h3>
+      <p id="modal-message" class="text-sm text-slate-600 mb-6 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-3">
+        <button id="modal-cancel" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Hủy</button>
+        <button id="modal-confirm" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="flex items-center gap-2.5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 text-xs sm:text-sm font-medium">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message">Đã xáo trộn câu hỏi!</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+      Ứng dụng Ôn tập Cuối kì 1 Địa lí lớp 12 (Năm học 2026 - 2027) • Dữ liệu lưu tạm tự động trên trình duyệt của bạn.
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================
+    // DỮ LIỆU ĐỀ THI ĐẦY ĐỦ (58 CÂU)
+    // =========================================================
+
+    const part1Questions = [
+      { id: 'p1_1', num: 1, text: 'Sông ngòi nước ta có:', options: { A: 'chế độ nước theo mùa.', B: 'ít phù sa.', C: 'nhiều nước quanh năm.', D: 'rất ít các phụ lưu.' }, answer: 'A' },
+      { id: 'p1_2', num: 2, text: 'Loại gió nào sau đây là nguyên nhân chính tạo nên mùa khô ở Nam Bộ nước ta?', options: { A: 'Gió mùa Đông Bắc.', B: 'Tín phong bán cầu Bắc.', C: 'Gió phơn Tây Nam.', D: 'Gió mùa Tây Nam.' }, answer: 'B' },
+      { id: 'p1_3', num: 3, text: 'Đặc trưng của khí hậu miền Bắc và Đông Bắc Bắc Bộ là:', options: { A: 'nóng quanh năm.', B: 'lạnh quanh năm.', C: 'có một mùa đông lạnh.', D: 'khí hậu rất ít phân hóa.' }, answer: 'C' },
+      { id: 'p1_4', num: 4, text: 'Phát biểu nào sau đây đúng với đặc điểm sông ngòi miền Tây Bắc và Bắc Trung Bộ?', options: { A: 'Đều là các sông ngắn và dốc.', B: 'Chủ yếu hướng tây bắc - đông nam.', C: 'Sông ngòi nhiều nước quanh năm.', D: 'Chủ yếu có hướng vòng cung.' }, answer: 'B' },
+      { id: 'p1_5', num: 5, text: 'Cảnh quan thiên nhiên điển hình ở miền Nam Trung Bộ và Nam Bộ là:', options: { A: 'rừng ôn đới gió mùa.', B: 'rừng cận xích đạo gió mùa.', C: 'rừng cận nhiệt đới.', D: 'cây bụi gai và xa van.' }, answer: 'B' },
+      {
+        id: 'p1_6', num: 6,
+        text: 'Cho bảng số liệu dưới đây. Theo bảng số liệu, nhận xét nào sau đây đúng với nhiệt độ không khí trung bình các tháng tại trạm quan trắc Vinh, năm 2024?',
+        table: {
+          title: 'Nhiệt độ không khí trung bình các tháng tại trạm quan trắc Vinh, năm 2024',
+          unit: 'Đơn vị: °C',
+          source: 'Nguồn: Cục thống kê, 2025',
+          headers: ['Tháng', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
+          rows: [['Nhiệt độ', '19,4', '20,5', '22,0', '29,1', '29,2', '31,7', '30,5', '31,1', '28,2', '25,5', '22,8', '18,8']]
+        },
+        options: {
+          A: 'Nhiệt độ trung bình năm trên 30°C.',
+          B: 'Biên độ nhiệt độ năm dưới 10°C.',
+          C: 'Nhiệt độ tháng cao nhất gấp hơn 1,6 lần tháng thấp nhất.',
+          D: 'Có một mùa đông lạnh kéo dài tới 3 tháng (dưới 18°C).'
+        },
+        answer: 'C'
+      },
+      {
+        id: 'p1_7', num: 7,
+        text: 'Cho bảng số liệu trên, nhận xét nào sau đây đúng với tổng số giờ nắng của một số địa điểm nước ta?',
+        table: {
+          title: 'Tổng số giờ nắng ở một số địa điểm nước ta năm 2020 và 2024',
+          unit: 'Đơn vị: giờ',
+          source: 'Nguồn: Cục Thống kê Việt Nam, năm 2025',
+          headers: ['Địa điểm', 'Năm 2020', 'Năm 2024'],
+          rows: [
+            ['Tuyên Quang', '1 503,6', '1 420,2'],
+            ['Huế', '2 120,5', '1 870,0'],
+            ['Cà Mau', '2 083,8', '1 946,1']
+          ]
+        },
+        options: {
+          A: 'Tổng số giờ nắng năm 2024 tăng dần từ Bắc vào Nam.',
+          B: 'Tổng số giờ nắng năm 2020 giảm dần từ Bắc vào Nam.',
+          C: 'Năm 2024 so với năm 2020, tổng số giờ nắng ở Tuyên Quang giảm nhiều hơn ở Huế.',
+          D: 'Năm 2024 so với năm 2020, tổng số giờ nắng ở Cà Mau giảm ít hơn ở Tuyên Quang.'
+        },
+        answer: 'A'
+      },
+      { id: 'p1_8', num: 8, text: 'Vùng có mật độ dân số cao nhất nước ta là:', options: { A: 'Đồng bằng sông Hồng.', B: 'Đồng bằng sông Cửu Long.', C: 'Nam Trung Bộ.', D: 'Đông Nam Bộ.' }, answer: 'A' },
+      { id: 'p1_9', num: 9, text: 'Dân cư nước ta phân bố không đều giữa các vùng gây khó khăn lớn nhất cho việc:', options: { A: 'nâng cao chất lượng cuộc sống.', B: 'bảo vệ tài nguyên và môi trường.', C: 'sử dụng hiệu quả nguồn lao động.', D: 'nâng cao tay nghề cho lao động.' }, answer: 'C' },
+      { id: 'p1_10', num: 10, text: 'Dân cư nước ta hiện nay:', options: { A: 'tập trung chủ yếu ở đồng bằng.', B: 'phân bố đều khắp giữa các vùng.', C: 'quy mô dân số có xu hướng giảm.', D: 'gia tăng dân số tự nhiên rất cao.' }, answer: 'A' },
+      { id: 'p1_11', num: 11, text: 'Đặc điểm nào sau đây không đúng với dân số nước ta?', options: { A: 'Dân số đông, nhiều thành phần dân tộc.', B: 'Gia tăng dân số tự nhiên ngày càng giảm.', C: 'Dân cư phân bố hợp lí giữa thành thị và nông thôn.', D: 'Đang có biến đổi nhanh về cơ cấu theo nhóm tuổi.' }, answer: 'C' },
+      { id: 'p1_12', num: 12, text: 'Tỉ lệ thất nghiệp cao là tình trạng phổ biến của khu vực nào ở nước ta?', options: { A: 'nông thôn.', B: 'thành thị.', C: 'miền núi.', D: 'đồng bằng.' }, answer: 'B' },
+      { id: 'p1_13', num: 13, text: 'Đặc điểm nguồn lao động nước ta hiện nay là:', options: { A: 'số lượng không lớn.', B: 'trình độ rất cao.', C: 'chất lượng được nâng lên.', D: 'phân bố rất đều.' }, answer: 'C' },
+      { id: 'p1_14', num: 14, text: 'Nguồn lao động nước ta hiện nay có đặc điểm nào sau đây?', options: { A: 'Có số lượng đông, tăng chậm.', B: 'Hầu hết đều hoạt động dịch vụ.', C: 'Chất lượng phân hoá theo vùng.', D: 'Tăng rất nhanh, có trình độ cao.' }, answer: 'C' },
+      { id: 'p1_15', num: 15, text: 'Một trong những biểu hiện quan trọng của chuyển dịch cơ cấu kinh tế theo hướng công nghiệp hóa, hiện đại hóa ở nước ta là:', options: { A: 'công nghiệp xây dựng, dịch vụ tăng tỷ trọng.', B: 'tăng cường đầu tư cho nông nghiệp truyền thống.', C: 'phụ thuộc chủ yếu vào khai thác tài nguyên thiên nhiên.', D: 'giảm mạnh các hoạt động thương mại và xuất nhập khẩu.' }, answer: 'A' },
+      { id: 'p1_16', num: 16, text: 'Nhận định nào sau đây không phải là ý nghĩa của chuyển dịch cơ cấu kinh tế ở nước ta hiện nay?', options: { A: 'Khai thác hợp lí các nguồn lực theo hướng bền vững.', B: 'Khai thác tối đa các nguồn lợi về tài nguyên thiên nhiên.', C: 'Đáp ứng yêu cầu về đổi mới tăng trưởng theo chiều sâu.', D: 'Tận dụng hiệu quả cơ hội của cuộc cách mạng công nghiệp lần thứ 4.' }, answer: 'B' },
+      { id: 'p1_17', num: 17, text: 'Chuyển dịch cơ cấu kinh tế được xem là nhân tố quan trọng thúc đẩy phát triển bền vững ở nước ta vì:', options: { A: 'tạo ra nhiều ngành nghề mới, giải quyết vấn đề an sinh xã hội.', B: 'tập trung toàn lực phát triển công nghiệp hoá, hiện đại hoá.', C: 'vừa đảm bảo tăng trưởng kinh tế, vừa chú trọng bảo vệ môi trường.', D: 'tăng nhanh tỉ trọng công nghiệp, dịch vụ trong cơ cấu GDP.' }, answer: 'C' },
+      { id: 'p1_18', num: 18, text: 'Cơ cấu kinh tế nước ta chuyển dịch theo hướng công nghiệp hóa, hiện đại hóa mang lại ý nghĩa kinh tế to lớn là:', options: { A: 'tăng năng suất lao động, tạo thêm nhiều việc làm mới.', B: 'phát triển cơ sở hạ tầng, khai thác hiệu quả tài nguyên.', C: 'thu hút nguồn vốn đầu tư, phát triển các công nghệ mới.', D: 'tăng cường năng lực cạnh tranh và bảo vệ môi trường.' }, answer: 'C' },
+      { id: 'p1_19', num: 19, text: 'Công nghiệp nước ta hiện nay chuyển dịch theo hướng:', options: { A: 'tăng tỉ trọng các ngành chế biến, chế tạo.', B: 'ưu tiên đầu tư cho các vùng núi cao.', C: 'chỉ tập trung tiêu dùng ở trong nước.', D: 'tăng tỉ trọng các ngành khai khoáng.' }, answer: 'A' },
+      { id: 'p1_20', num: 20, text: 'Xu hướng phát triển của ngành nông nghiệp nước ta hiện nay là:', options: { A: 'phát triển độc canh cây lương thực để đảm bảo an ninh lương thực.', B: 'tăng cường phát triển nông nghiệp xanh, nông nghiệp hữu cơ.', C: 'tập trung vào khai thác tự nhiên, giảm sử dụng giống mới.', D: 'đẩy mạnh trồng cây lương thực ở tất cả các vùng.' }, answer: 'B' },
+      { id: 'p1_21', num: 21, text: 'Vùng có sản lượng lúa lớn nhất nước ta là:', options: { A: 'Đồng bằng sông Cửu Long.', B: 'Đông Nam Bộ.', C: 'Bắc Trung Bộ.', D: 'Đồng bằng sông Hồng.' }, answer: 'A' },
+      { id: 'p1_22', num: 22, text: 'Nhóm cây nào sau đây chiếm tỉ trọng lớn nhất trong cơ cấu diện tích trồng trọt ở nước ta hiện nay?', options: { A: 'Cây lương thực.', B: 'Cây ăn quả.', C: 'Cây công nghiệp.', D: 'Cây rau đậu.' }, answer: 'A' },
+      { id: 'p1_23', num: 23, text: 'Cơ cấu nông nghiệp của nước ta hiện nay đang chuyển dịch theo xu hướng nào sau đây?', options: { A: 'Giảm tỉ trọng ngành chăn nuôi, tăng tỉ trọng ngành trồng trọt.', B: 'Chú trọng phát triển các loại cây trồng, vật nuôi truyền thống.', C: 'Giảm tỉ trọng giá trị sản xuất của cây công nghiệp, cây ăn quả nhiệt đới.', D: 'Chú trọng phát triển các cây trồng mới có triển vọng như: cây dược liệu, nấm, ...' }, answer: 'D' },
+      { id: 'p1_24', num: 24, text: 'Khó khăn lớn nhất của nước ta về sản xuất cây công nghiệp lâu năm là:', options: { A: 'đất đai bị xâm thực, xói mòn mạnh.', B: 'thời tiết, khí hậu biến đổi thất thường.', C: 'mạng lưới cơ sở chế biến còn nhỏ lẻ.', D: 'thị trường thế giới có nhiều biến động.' }, answer: 'D' },
+      { id: 'p1_25', num: 25, text: 'Các cây công nghiệp lâu năm được trồng ở nước ta hiện nay là:', options: { A: 'hồ tiêu, hồi, dâu tằm.', B: 'chè, hồ tiêu, cà phê.', C: 'cao su, điều, bông.', D: 'chè, quế, đậu tương.' }, answer: 'B' },
+      { id: 'p1_26', num: 26, text: 'Vật nuôi cung cấp sản lượng thịt lớn nhất ở nước ta hiện nay là:', options: { A: 'lợn.', B: 'gia cầm.', C: 'trâu.', D: 'bò.' }, answer: 'A' },
+      { id: 'p1_27', num: 27, text: 'Hoạt động nuôi trồng thủy sản của nước ta hiện nay:', options: { A: 'chịu sự chi phối của nhân tố thị trường.', B: 'chưa đa dạng về đối tượng nuôi trồng.', C: 'sản lượng nuôi trồng ngày càng giảm.', D: 'các vùng nước ngọt chủ yếu nuôi tôm.' }, answer: 'A' },
+      { id: 'p1_28', num: 28, text: 'Phát biểu nào sau đây đúng về tài nguyên rừng của nước ta hiện nay?', options: { A: 'Trong rừng có nhiều gỗ và lâm sản quý.', B: 'Diện tích rừng giàu được phục hồi nhanh.', C: 'Tỉ lệ che phủ rừng giảm sút nhanh chóng.', D: 'Tài nguyên rừng phân bố đều khắp các vùng.' }, answer: 'A' },
+      { id: 'p1_29', num: 29, text: 'Vùng nào sau đây có sản lượng thủy sản nuôi trồng lớn nhất nước ta?', options: { A: 'Nam Trung Bộ.', B: 'Đông Nam Bộ.', C: 'Đồng bằng sông Hồng.', D: 'Đồng bằng sông Cửu Long.' }, answer: 'D' },
+      { id: 'p1_30', num: 30, text: 'Phát biểu nào sau đây không đúng về sản xuất thủy sản của nước ta hiện nay?', options: { A: 'Diện tích nuôi trồng được mở rộng.', B: 'Sản phẩm qua chế biến càng nhiều.', C: 'Đánh bắt ở ven bờ được chú trọng.', D: 'Phương tiện sản xuất được đầu tư.' }, answer: 'C' },
+      { id: 'p1_31', num: 31, text: 'Hoạt động đánh bắt và nuôi trồng thủy sản ở nước ta gặp những khó khăn chủ yếu nào sau đây?', options: { A: 'Vùng biển rộng lớn, tài nguyên đa dạng.', B: 'Có nhiều ngư trường, bãi cá lớn.', C: 'Nhiều bão, áp thấp và ô nhiễm môi trường.', D: 'Nhiều vũng, vịnh, đầm phá ven bờ.' }, answer: 'C' },
+      { id: 'p1_32', num: 32, text: 'Điều kiện thuận lợi nhất cho nuôi trồng thủy sản nước ngọt ở nước ta là có:', options: { A: 'diện tích mặt nước lớn ở các đồng ruộng.', B: 'nhiều sông suối, kênh rạch, ao hồ.', C: 'nhiều đầm phá và các cửa sông rộng lớn.', D: 'nhiều bãi triều, ô trũng ngập nước.' }, answer: 'B' },
+      { id: 'p1_33', num: 33, text: 'Điều kiện nào sau đây thuận lợi cho nước ta phát triển đánh bắt thủy sản?', options: { A: 'Nhiều cửa sông, đầm phá.', B: 'Sông ngòi, ao hồ dày đặc.', C: 'Đồng bằng có nhiều ô trũng.', D: 'Biển có nhiều ngư trường lớn.' }, answer: 'D' },
+      { id: 'p1_34', num: 34, text: 'Đâu là biện pháp quan trọng để có thể vừa tăng sản lượng thuỷ sản khai thác vừa bảo vệ nguồn lợi thuỷ sản?', options: { A: 'Tăng cường đầu tư để đánh bắt gần bờ.', B: 'Đẩy mạnh các cơ sở công nghiệp chế biến.', C: 'Hiện đại hoá các phương tiện đánh bắt xa bờ.', D: 'Tăng cường đánh bắt, phát triển nuôi trồng.' }, answer: 'C' },
+      { id: 'p1_35', num: 35, text: 'Biện pháp nào sau đây là quan trọng nhất để tăng giá trị sản phẩm thủy sản nuôi trồng ở nước ta?', options: { A: 'Nâng cao công nghệ chế biến, tăng nuôi trồng ở biển.', B: 'Thu hút nguồn đầu tư, đa dạng hoá hoạt động dịch vụ.', C: 'Cải thiện cơ sở hạ tầng, nâng cao chất lượng lao động.', D: 'Sử dụng giống mới, phát triển công nghiệp chế biến.' }, answer: 'D' },
+      { id: 'p1_36', num: 36, text: 'Điều kiện tự nhiên thuận lợi cho việc phát triển nuôi trồng thủy sản ở nước ta là:', options: { A: 'đường bờ biển dài, nhiều ngư trường.', B: 'nhiều sông suối, chế độ nước theo mùa.', C: 'có nhiều hồ thủy điện, nhiều thác ghềnh.', D: 'nhiều sông, ao hồ, bãi triều, vũng, vịnh.' }, answer: 'D' },
+      { id: 'p1_37', num: 37, text: 'Ngành nuôi trồng thuỷ sản phát triển mạnh ở vùng Đồng bằng sông Cửu Long vì:', options: { A: 'có hai mặt giáp biển với ngư trường lớn.', B: 'hệ thống sông ngòi, kênh rạch chằng chịt.', C: 'có nguồn tài nguyên thuỷ sản phong phú.', D: 'ít chịu ảnh hưởng của thiên tai, dịch bệnh.' }, answer: 'B' },
+      { id: 'p1_38', num: 38, text: 'Điều kiện thuận lợi đối với nuôi trồng thủy sản nước lợ ở nước ta là:', options: { A: 'có nhiều sông suối, kênh rạch, ao hồ.', B: 'khí hậu và thời tiết ổn định, ít thiên tai.', C: 'có nhiều bãi triều, cánh rừng ngập mặn.', D: 'có các ngư trường lớn ở ngoài khơi xa.' }, answer: 'C' },
+      { id: 'p1_39', num: 39, text: 'Hoạt động khai thác và nuôi trồng thủy sản được thuận lợi hơn nhờ:', options: { A: 'người dân có nhiều kinh nghiệm.', B: 'dịch vụ thủy sản, công nghệ chế biến.', C: 'đẩy mạnh khai thác rừng ngập mặn.', D: 'khắc phục được thiên tai, bệnh dịch.' }, answer: 'B' },
+      { id: 'p1_40', num: 40, text: 'Trong công tác quản lí và bảo vệ rừng, giải pháp có ý nghĩa lâu dài nhất là:', options: { A: 'cấm hoàn toàn khai thác rừng tự nhiên.', B: 'giao rừng, kết hợp bảo vệ với phát triển sinh kế bền vững.', C: 'tăng cường lực lượng kiểm lâm để tuần tra thường xuyên.', D: 'tập trung trồng rừng kinh tế để lấy gỗ.' }, answer: 'B' }
+    ];
+
+    const part2Questions = [
+      {
+        id: 'p2_1', num: 1,
+        text: 'Cho bảng số liệu sau:',
+        table: {
+          title: 'Cơ cấu dân số theo nhóm tuổi của nước ta giai đoạn 1999 - 2024',
+          unit: 'Đơn vị: %',
+          source: 'Nguồn: Cục Thống kê',
+          headers: ['Nhóm tuổi', '1999', '2009', '2019', '2024'],
+          rows: [
+            ['Dưới 15 tuổi', '33,1', '24,5', '24,3', '23,3'],
+            ['Từ 15 đến 64 tuổi', '61,1', '69,1', '68,0', '67,4'],
+            ['Từ 65 tuổi trở lên', '5,8', '6,4', '7,7', '9,3']
+          ]
+        },
+        items: [
+          { key: 'a', text: 'Năm 2024, tỉ lệ nhóm 15-64 tuổi gấp 1,2 lần tổng tỉ lệ của hai nhóm còn lại.', answer: 'S' },
+          { key: 'b', text: 'Từ năm 2009 đến năm 2024, tỉ lệ nhóm 15-64 tuổi tăng ít hơn nhóm trên 65 tuổi.', answer: 'S' },
+          { key: 'c', text: 'Nước ta có cơ cấu dân số vàng và cũng bước vào thời kì già hóa dân số.', answer: 'Đ' },
+          { key: 'd', text: 'Cơ cấu dân số nước ta thay đổi theo hướng giảm tỉ lệ nhóm 0-14 tuổi, tăng tỉ lệ nhóm 15-64 tuổi và nhóm từ 65 tuổi trở lên.', answer: 'Đ' }
+        ]
+      },
+      {
+        id: 'p2_2', num: 2,
+        text: 'Cho thông tin sau:',
+        passage: 'Nước ta có 54 dân tộc cùng sinh sống, trong đó dân tộc Kinh chiếm khoảng 85% tổng số dân, các dân tộc thiểu số chiếm khoảng 15%. Các dân tộc sinh sống đan xen nhau khá phổ biến trên các vùng miền của Tổ quốc. Các dân tộc Việt Nam có truyền thống đoàn kết, cùng nhau bảo vệ và xây dựng đất nước.',
+        items: [
+          { key: 'a', text: 'Các dân tộc thiểu số ở nước ta thường phân bố xen kẽ và chủ yếu ở vùng núi.', answer: 'Đ' },
+          { key: 'b', text: 'Nước ta có nhiều thành phần dân tộc cùng sinh sống đã tạo nên thế mạnh về văn hóa, phong tục tập quán đa dạng.', answer: 'Đ' },
+          { key: 'c', text: 'Các dân tộc ở nước ta có nét tương đồng hoàn toàn với các nước trong khu vực Đông Á và Đông Nam Á.', answer: 'S' },
+          { key: 'd', text: 'Hiện nay, sự đa dạng về văn hóa của các dân tộc là điều kiện thuận lợi để nước ta hội nhập toàn cầu sâu, rộng.', answer: 'Đ' }
+        ]
+      },
+      {
+        id: 'p2_3', num: 3,
+        text: 'Cho thông tin sau:',
+        passage: 'Việc làm có vai trò đặc biệt quan trọng đối với cuộc sống mỗi cá nhân, mỗi gia đình và toàn xã hội. Hầu hết lao động nước ta có việc làm, tỉ lệ thất nghiệp và tỉ lệ thiếu việc làm khá thấp. Khu vực thành thị thường có tỉ lệ thất nghiệp cao hơn khu vực nông thôn. Năm 2024, thành thị có tỉ lệ thất nghiệp là 2,53%, tỉ lệ thiếu việc làm là 1,29%; nông thôn có tỉ lệ thất nghiệp là 2,04% và tỉ lệ thiếu việc làm là 2,22%.',
+        items: [
+          { key: 'a', text: 'Tỉ lệ thất nghiệp và thiếu việc làm giữa thành thị và nông thôn có sự khác nhau.', answer: 'Đ' },
+          { key: 'b', text: 'Ở thành thị tỉ lệ thiếu việc làm cao hơn khu vực nông thôn.', answer: 'S' },
+          { key: 'c', text: 'Tỉ lệ thiếu việc làm ở nông thôn cao do sản xuất nông nghiệp có tính mùa vụ.', answer: 'Đ' },
+          { key: 'd', text: 'Biện pháp chủ yếu nhất để giải quyết tình trạng thất nghiệp ở thành thị là đẩy mạnh xuất khẩu lao động.', answer: 'S' }
+        ]
+      },
+      {
+        id: 'p2_4', num: 4,
+        text: 'Cho thông tin sau:',
+        passage: 'Tỷ lệ lao động qua đào tạo năm 2024 là 28,4% và còn 71,6% lao động chưa qua đào tạo. Con số này cho thấy thách thức không nhỏ trong việc nâng cao trình độ chuyên môn kỹ thuật của người lao động. Do đó, việc xây dựng các chính sách và chương trình đào tạo cụ thể là yêu cầu rất cấp thiết trong thời gian tới.',
+        items: [
+          { key: 'a', text: 'Lao động của nước ta phần lớn có trình độ cao.', answer: 'S' },
+          { key: 'b', text: 'Chất lượng lao động còn hạn chế khiến năng suất lao động nước ta chưa cao.', answer: 'Đ' },
+          { key: 'c', text: 'Chất lượng nguồn lao động của nước ta ngày càng được nâng cao do những thành tựu trong phát triển văn hóa, giáo dục và y tế.', answer: 'Đ' },
+          { key: 'd', text: 'Việc đào tạo nâng cao tay nghề cho người lao động giúp cho họ có khả năng tự tạo việc làm và dễ dàng tìm kiếm việc làm.', answer: 'Đ' }
+        ]
+      },
+      {
+        id: 'p2_5', num: 5,
+        text: 'Đọc đoạn thông tin sau:',
+        passage: 'Trong mỗi nhóm ngành kinh tế, cơ cấu đang có sự chuyển dịch theo hướng tăng tỉ trọng các ngành có hiệu quả kinh tế và hàm lượng khoa học - công nghệ cao, giảm tỉ trọng của các ngành có hiệu quả thấp, sử dụng nhiều tài nguyên và lao động.',
+        items: [
+          { key: 'a', text: 'Trong khu vực công nghiệp, tỉ trọng công nghiệp chế biến, chế tạo có xu hướng tăng lên.', answer: 'Đ' },
+          { key: 'b', text: 'Chuyển dịch cơ cấu kinh tế theo hướng công nghiệp hóa, hiện đại hóa chủ yếu dựa vào sự phát triển của nông nghiệp công nghệ cao.', answer: 'S' },
+          { key: 'c', text: 'Việc chuyển sang phát triển các ngành công nghiệp hiện đại giúp giải quyết nhiều việc làm, nâng cao thu nhập, nâng cao đời sống nhân dân.', answer: 'Đ' },
+          { key: 'd', text: 'Dịch vụ phát triển trên nền tảng công nghệ hiện đại, tăng cường chuyển đổi số, đặc biệt lĩnh vực thương mại và tài chính – ngân hàng.', answer: 'Đ' }
+        ]
+      },
+      {
+        id: 'p2_6', num: 6,
+        text: 'Cho biểu đồ Cơ cấu GDP ở nước ta giai đoạn 2010 - 2024:',
+        chartId: 'chart-gdp',
+        chartTitle: 'Cơ cấu GDP ở nước ta giai đoạn 2010 - 2024 (%)',
+        chartSource: 'Nguồn: Niên giám thống kê Việt Nam các năm, Cục Thống kê',
+        items: [
+          { key: 'a', text: 'Tỉ trọng khu vực nông – lâm – ngư nghiệp giảm dần do chuyển sang công nghiệp và dịch vụ.', answer: 'Đ' },
+          { key: 'b', text: 'Công nghiệp – xây dựng tăng nhanh, là động lực chính của tăng trưởng.', answer: 'Đ' },
+          { key: 'c', text: 'Khu vực dịch vụ không phải luôn thấp nhất; nhiều giai đoạn chiếm tỉ trọng khá cao.', answer: 'S' },
+          { key: 'd', text: 'Cơ cấu kinh tế chuyển dịch theo hướng công nghiệp hóa, hiện đại hóa.', answer: 'Đ' }
+        ]
+      },
+      {
+        id: 'p2_7', num: 7,
+        text: 'Đọc đoạn thông tin sau:',
+        passage: 'Năm 2010 và năm 2024, diện tích gieo trồng cây lương thực có hạt lần lượt là 8,6 triệu ha và 7,9 triệu ha. Trong đó, lúa luôn chiếm trên 80% diện tích cây lương thực có hạt. Đồng bằng sông Cửu Long là vùng sản xuất lương thực lớn nhất, Đồng bằng sông Hồng là vùng sản xuất lương thực lớn thứ hai của nước ta.',
+        items: [
+          { key: 'a', text: 'Lúa đóng vai trò chủ đạo trong cây lương thực có hạt.', answer: 'Đ' },
+          { key: 'b', text: 'Đồng bằng sông Cửu Long là vùng trọng điểm lương thực lớn thứ hai cả nước.', answer: 'S' },
+          { key: 'c', text: 'Đồng bằng sông Hồng có năng suất lúa cao nhất nước ta do người dân có nhiều kinh nghiệm sản xuất.', answer: 'S' },
+          { key: 'd', text: 'Diện tích gieo trồng lúa ở nước ta có xu hướng giảm do chuyển đổi cơ cấu cây trồng và mục đích sử dụng đất.', answer: 'Đ' }
+        ]
+      },
+      {
+        id: 'p2_8', num: 8,
+        text: 'Cho biểu đồ diện tích gieo trồng và sản lượng lúa của nước ta giai đoạn 2010 - 2024:',
+        chartId: 'chart-rice',
+        chartTitle: 'Diện tích gieo trồng và sản lượng lúa nước ta giai đoạn 2010 - 2024',
+        chartSource: 'Nguồn: Niên giám thống kê Việt Nam các năm, Cục Thống kê',
+        items: [
+          { key: 'a', text: 'Diện tích lúa giảm chủ yếu do chuyển đổi mục đích sử dụng đất và chuyển đổi cơ cấu cây trồng.', answer: 'Đ' },
+          { key: 'b', text: 'Diện tích lúa của nước ta giảm liên tục qua các năm.', answer: 'S' },
+          { key: 'c', text: 'Sản lượng lúa của nước ta ổn định qua các năm.', answer: 'S' },
+          { key: 'd', text: 'Năng suất lúa nước ta năm 2024 so với năm 2010 tăng 7,6 tạ/ha.', answer: 'Đ' }
+        ]
+      },
+      {
+        id: 'p2_9', num: 9,
+        text: 'Cho bảng số liệu sau:',
+        table: {
+          title: 'Sản lượng thủy sản của cả nước ta giai đoạn 2010 - 2024',
+          unit: 'Đơn vị: Nghìn tấn',
+          source: 'Nguồn: Niên giám thống kê Việt Nam các năm, Cục Thống kê',
+          headers: ['Năm', 'Tổng số', 'Khai thác', 'Nuôi trồng'],
+          rows: [
+            ['2010', '5 204,5', '2 472,2', '2 732,3'],
+            ['2015', '6 727,2', '3 176,5', '3 550,6'],
+            ['2020', '8 635,7', '3 896,5', '4 739,2'],
+            ['2024', '9 656,3', '3 838,7', '5 817,6']
+          ]
+        },
+        items: [
+          { key: 'a', text: 'Trong tổng sản lượng thủy sản năm 2024, sản lượng nuôi trồng chiếm dưới 60%.', answer: 'S' },
+          { key: 'b', text: 'Sản lượng thủy sản nước ta hiện nay tăng chủ yếu do đẩy mạnh đánh bắt xa bờ và nuôi trồng thủy sản, phát triển công nghiệp chế biến và dịch vụ.', answer: 'Đ' },
+          { key: 'c', text: 'Cơ cấu sản lượng thủy sản của nước ta từ năm 2010 đến năm 2024 có sự chuyển dịch theo hướng giảm dần tỉ trọng thủy sản nuôi trồng, tăng tỉ trọng thủy sản khai thác.', answer: 'S' },
+          { key: 'd', text: 'Năm 2024, sản lượng thủy sản khai thác nhỏ hơn sản lượng thủy sản nuôi trồng.', answer: 'Đ' }
+        ]
+      },
+      {
+        id: 'p2_10', num: 10,
+        text: 'Cho thông tin sau:',
+        passage: 'Tổng diện tích rừng nước ta năm 2024 là hơn 14 874,3 nghìn ha, trong đó rừng tự nhiên chiếm 68,1%, còn lại là rừng trồng; tỉ lệ che phủ rừng đạt 42,0%. Vùng có diện tích rừng lớn nhất nước ta là Trung du và miền núi phía Bắc, tiếp đến là Duyên hải Nam Trung Bộ và Tây Nguyên, Bắc Trung Bộ.',
+        items: [
+          { key: 'a', text: 'Theo mục đích sử dụng, rừng của nước ta được chia thành nhiều loại.', answer: 'Đ' },
+          { key: 'b', text: 'Diện tích rừng của nước ta rất lớn, độ che phủ rừng khá cao do địa hình nước ta 3/4 là đồi núi.', answer: 'S' },
+          { key: 'c', text: 'Diện tích rừng tự nhiên của nước ta lớn do chủ trương của Nhà nước trong việc phục hồi và phát triển vốn rừng.', answer: 'Đ' },
+          { key: 'd', text: 'Biện pháp để bảo vệ tài nguyên rừng ở nước ta là trồng rừng trên đất trống, đồi trọc, giao quyền sử dụng đất rừng cho người dân.', answer: 'Đ' }
+        ]
+      }
+    ];
+
+    const part3Questions = [
+      { id: 'p3_1', num: 1, text: 'Năm 2024 dân số nước ta là 101,3 triệu người; số dân thành thị nước ta là 39 triệu người. Hãy cho biết tỉ lệ dân thành thị nước ta bao nhiêu %? (làm tròn kết quả đến một chữ số thập phân).', unit: '%', answer: '38.5' },
+      { id: 'p3_2', num: 2, text: 'Năm 2024, lực lượng lao động của nước ta có 52,9 triệu người, trong đó tỉ lệ lao động đã qua đào tạo là 28,4%. Hãy cho biết năm 2024, số lượng lao động đã qua đào tạo ở nước ta là bao nhiêu triệu người (làm tròn kết quả đến hàng đơn vị).', unit: 'triệu người', answer: '15' },
+      { id: 'p3_3', num: 3, text: 'Biết năm 2024, tỉnh Nghệ An có tổng diện tích tự nhiên là 16 487,5 km², tổng số dân là 3 831 694 người. Tính mật độ dân số tỉnh Nghệ An năm 2024 (làm tròn kết quả đến hàng đơn vị của người/km²).', unit: 'người/km²', answer: '232' },
+      {
+        id: 'p3_4', num: 4,
+        text: 'Căn cứ vào bảng số liệu trên, hãy cho biết năm 2024 năng suất lúa của Đồng bằng sông Hồng thấp hơn cả nước bao nhiêu tạ/ha? (làm tròn kết quả đến hai chữ số thập phân).',
+        table: {
+          title: 'Diện tích, sản lượng lúa ở Đồng bằng sông Hồng và cả nước, năm 2024',
+          unit: '',
+          source: 'Nguồn: Niên giám thống kê 2024, NXB Thống kê Việt Nam, 2025',
+          headers: ['Tiêu chí', 'Đồng bằng sông Hồng', 'Cả nước'],
+          rows: [
+            ['Diện tích (nghìn ha)', '928,1', '7 127,1'],
+            ['Sản lượng (nghìn tấn)', '5 345,9', '43 451,6']
+          ]
+        },
+        unit: 'tạ/ha',
+        answer: '3.36'
+      },
+      {
+        id: 'p3_5', num: 5,
+        text: 'Căn cứ vào bảng số liệu trên, hãy cho biết chênh lệch tốc độ tăng trưởng năm 2024 so với năm 2020 giữa số lượng lợn và số lượng gia cầm ở nước ta là bao nhiêu phần trăm? (làm tròn kết quả đến một chữ số thập phân).',
+        table: {
+          title: 'Số lượng lợn và gia cầm của nước ta năm 2020 và năm 2024',
+          unit: '',
+          source: 'Nguồn: Niên giám thống kê Việt Nam 2024, NXB Thống kê',
+          headers: ['Năm', '2020', '2024'],
+          rows: [
+            ['Lợn (nghìn con)', '23 202,8', '26 519,4'],
+            ['Gia cầm (triệu con)', '524,2', '584,1']
+          ]
+        },
+        unit: '%',
+        answer: '2.9'
+      },
+      { id: 'p3_6', num: 6, text: 'Năm 2024, nước ta có diện tích gieo trồng lúa là 7,1 triệu ha, sản lượng lúa đạt được 43,5 triệu tấn. Hãy cho biết năng suất lúa năm 2024 là bao nhiêu tạ/ha (làm tròn kết quả đến một chữ số thập phân).', unit: 'tạ/ha', answer: '61.3' },
+      { id: 'p3_7', num: 7, text: 'Quy mô dân số nước ta năm 2024 là 101,3 triệu người, sản lượng lương thực là 43,5 triệu tấn. Vậy bình quân lương thực theo đầu người của nước ta năm 2024 là bao nhiêu kg/người? (làm tròn kết quả đến hàng đơn vị).', unit: 'kg/người', answer: '429' },
+      {
+        id: 'p3_8', num: 8,
+        text: 'Căn cứ vào bảng số liệu trên, hãy cho biết giá trị sản xuất ngành lâm nghiệp năm 2024 so với năm 2010 là gấp bao nhiêu lần (làm tròn kết quả đến một chữ số thập phân).',
+        table: {
+          title: 'Giá trị sản xuất ngành lâm nghiệp ở nước ta giai đoạn 2010 - 2024',
+          unit: 'Đơn vị: nghìn tỉ đồng',
+          source: 'Nguồn: Cục thống kê',
+          headers: ['Năm', '2010', '2015', '2021', '2024'],
+          rows: [
+            ['Lâm nghiệp', '22,8', '43,4', '63,3', '81,7']
+          ]
+        },
+        unit: 'lần',
+        answer: '3.6'
+      }
+    ];
+
+    // =========================================================
+    // QUẢN LÝ TRẠNG THÁI (STATE)
+    // =========================================================
+    const STORAGE_KEY = 'dialy12_hk1_2026_state_v1';
+
+    let state = {
+      currentTab: 'all', // 'all' | 'part1' | 'part2' | 'part3'
+      instantFeedback: false,
+      submitted: false,
+      answers: {
+        part1: {}, // { p1_1: 'A' }
+        part2: {}, // { p2_1: { a: 'Đ', b: 'S', ... } }
+        part3: {}  // { p3_1: '38.5' }
+      },
+      order: {
+        part1: null, // Mảng ID đã xáo trộn hoặc null nếu dùng thứ tự gốc
+        part2: null,
+        part3: null
+      },
+      secondsElapsed: 0
+    };
+
+    // Biến lưu instance Chart.js để tránh lỗi canvas reused
+    let chartInstances = {};
+
+    // =========================================================
+    // HÀM XÁO TRỘN (FISHER-YATES) & LẤY DANH SÁCH THEO THỨ TỰ
+    // =========================================================
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function getOrderedQuestions(originalList, orderIds) {
+      if (!orderIds || !Array.isArray(orderIds) || orderIds.length !== originalList.length) {
+        return originalList;
+      }
+      const map = new Map(originalList.map(q => [q.id, q]));
+      const ordered = orderIds.map(id => map.get(id)).filter(Boolean);
+      return ordered.length === originalList.length ? ordered : originalList;
+    }
+
+    function isShuffled() {
+      return !!(state.order && (state.order.part1 || state.order.part2 || state.order.part3));
+    }
+
+    function updateRestoreOrderBtnUI() {
+      const btn = document.getElementById('btn-restore-order');
+      if (btn) {
+        btn.classList.toggle('hidden', !isShuffled());
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      // Kích hoạt transition
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2600);
+    }
+
+    function handleShuffleQuestions() {
+      state.order = {
+        part1: shuffleArray(part1Questions.map(q => q.id)),
+        part2: shuffleArray(part2Questions.map(q => q.id)),
+        part3: shuffleArray(part3Questions.map(q => q.id))
+      };
+      saveState();
+      updateRestoreOrderBtnUI();
+      renderQuestions();
+      showToast('Đã xáo trộn ngẫu nhiên thứ tự 58 câu hỏi!');
+    }
+
+    function handleRestoreOrder() {
+      state.order = { part1: null, part2: null, part3: null };
+      saveState();
+      updateRestoreOrderBtnUI();
+      renderQuestions();
+      showToast('Đã khôi phục thứ tự đề gốc!');
+    }
+
+    // =========================================================
+    // LƯU & TẢI TRẠNG THÁI (LOCAL STORAGE)
+    // =========================================================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            answers: {
+              part1: parsed.answers?.part1 || {},
+              part2: parsed.answers?.part2 || {},
+              part3: parsed.answers?.part3 || {}
+            },
+            order: {
+              part1: parsed.order?.part1 || null,
+              part2: parsed.order?.part2 || null,
+              part3: parsed.order?.part3 || null
+            }
+          };
+        }
+      } catch (e) {
+        console.warn('Không thể tải dữ liệu lưu tạm:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Không thể lưu dữ liệu tạm:', e);
+      }
+    }
+
+    // =========================================================
+    // ĐỒNG HỒ ĐẾM GIỜ
+    // =========================================================
+    let timerInterval = null;
+    let isTimerRunning = true;
+
+    function formatTime(totalSeconds) {
+      const m = Math.floor(totalSeconds / 60);
+      const s = totalSeconds % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById('timer-display').textContent = formatTime(state.secondsElapsed);
+      document.getElementById('timer-icon-pause').classList.toggle('hidden', !isTimerRunning);
+      document.getElementById('timer-icon-play').classList.toggle('hidden', isTimerRunning);
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning && !state.submitted) {
+          state.secondsElapsed++;
+          updateTimerUI();
+          if (state.secondsElapsed % 5 === 0) saveState();
+        }
+      }, 1000);
+    }
+
+    // =========================================================
+    // HELPER: CHUẨN HÓA SỐ & RENDER BẢNG
+    // =========================================================
+    function normalizeNumber(val) {
+      if (val === undefined || val === null) return '';
+      return String(val).trim().replace(/,/g, '.').replace(/\s+/g, '');
+    }
+
+    function isPart3Correct(qId, userVal, correctVal) {
+      const u = normalizeNumber(userVal);
+      const c = normalizeNumber(correctVal);
+      if (u === '') return false;
+      const uNum = parseFloat(u);
+      const cNum = parseFloat(c);
+      if (!isNaN(uNum) && !isNaN(cNum)) {
+        return Math.abs(uNum - cNum) < 0.001;
+      }
+      return u === c;
+    }
+
+    function renderTableHTML(table) {
+      if (!table) return '';
+      const headersHTML = table.headers.map(h => `<th class="px-3 py-2 text-center font-semibold text-slate-700 border border-slate-200 bg-slate-50">${h}</th>`).join('');
+      const rowsHTML = table.rows.map(row => `
+        <tr class="hover:bg-slate-50/80">
+          ${row.map((cell, idx) => `<td class="px-3 py-2 border border-slate-200 ${idx === 0 ? 'font-medium text-slate-800 text-left' : 'text-center text-slate-700'}">${cell}</td>`).join('')}
+        </tr>
+      `).join('');
+
+      return `
+        <div class="my-4 bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap justify-between items-center gap-2">
+            <span class="font-bold text-xs sm:text-sm text-slate-800">${table.title}</span>
+            ${table.unit ? `<span class="text-xs italic text-slate-500">${table.unit}</span>` : ''}
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse">${`<thead><tr>${headersHTML}</tr></thead><tbody>${rowsHTML}</tbody>`}</table>
+          </div>
+          ${table.source ? `<div class="px-4 py-1.5 text-right text-[11px] italic text-slate-500 bg-slate-50/50 border-t border-slate-100">${table.source}</div>` : ''}
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // RENDER BIỂU ĐỒ CHART.JS
+    // =========================================================
+    function initCharts() {
+      // Hủy chart cũ nếu tồn tại
+      Object.values(chartInstances).forEach(ch => ch.destroy());
+      chartInstances = {};
+
+      // Chart GDP (Câu 6 Phần II)
+      const gdpCanvas = document.getElementById('chart-gdp');
+      if (gdpCanvas) {
+        chartInstances['gdp'] = new Chart(gdpCanvas, {
+          type: 'bar',
+          data: {
+            labels: ['2010', '2015', '2020', '2024'],
+            datasets: [
+              { label: 'Nông, lâm, thủy sản (%)', data: [15.4, 14.5, 12.7, 11.9], backgroundColor: '#10b981' },
+              { label: 'Công nghiệp & Xây dựng (%)', data: [33.0, 34.2, 36.7, 37.6], backgroundColor: '#3b82f6' },
+              { label: 'Dịch vụ & Thuế SP (%)', data: [51.6, 51.3, 50.6, 50.5], backgroundColor: '#6366f1' }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { stacked: true },
+              y: { stacked: true, max: 100, title: { display: true, text: '%' } }
+            },
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+              tooltip: { mode: 'index', intersect: false }
+            }
+          }
+        });
+      }
+
+      // Chart Lúa (Câu 8 Phần II)
+      const riceCanvas = document.getElementById('chart-rice');
+      if (riceCanvas) {
+        chartInstances['rice'] = new Chart(riceCanvas, {
+          data: {
+            labels: ['2010', '2015', '2020', '2024'],
+            datasets: [
+              {
+                type: 'bar',
+                label: 'Diện tích (nghìn ha)',
+                data: [7489.4, 7828.0, 7278.8, 7127.1],
+                backgroundColor: 'rgba(59, 130, 246, 0.7)',
+                borderColor: '#2563eb',
+                borderWidth: 1,
+                yAxisID: 'y'
+              },
+              {
+                type: 'line',
+                label: 'Sản lượng (triệu tấn)',
+                data: [40.0, 45.1, 42.8, 43.5],
+                borderColor: '#ef4444',
+                backgroundColor: '#ef4444',
+                borderWidth: 2.5,
+                pointRadius: 5,
+                tension: 0.2,
+                yAxisID: 'y1'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            scales: {
+              y: {
+                type: 'linear', display: true, position: 'left',
+                min: 0, max: 9000,
+                title: { display: true, text: 'Nghìn ha' }
+              },
+              y1: {
+                type: 'linear', display: true, position: 'right',
+                min: 0, max: 55,
+                grid: { drawOnChartArea: false },
+                title: { display: true, text: 'Triệu tấn' }
+              }
+            },
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+            }
+          }
+        });
+      }
+    }
+
+    // =========================================================
+    // RENDER GIAO DIỆN CÂU HỎI
+    // =========================================================
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      let html = '';
+
+      const showP1 = state.currentTab === 'all' || state.currentTab === 'part1';
+      const showP2 = state.currentTab === 'all' || state.currentTab === 'part2';
+      const showP3 = state.currentTab === 'all' || state.currentTab === 'part3';
+
+      const orderedP1 = getOrderedQuestions(part1Questions, state.order?.part1);
+      const orderedP2 = getOrderedQuestions(part2Questions, state.order?.part2);
+      const orderedP3 = getOrderedQuestions(part3Questions, state.order?.part3);
+
+      // --- PHẦN I ---
+      if (showP1) {
+        html += `
+          <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-5 py-3.5 rounded-2xl shadow-sm">
+            <h2 class="font-bold text-base sm:text-lg">PHẦN I: CÂU HỎI TRẮC NGHIỆM NHIỀU LỰA CHỌN (40 câu)</h2>
+            <p class="text-xs text-blue-100 mt-0.5">Chọn 1 đáp án đúng nhất cho mỗi câu hỏi.</p>
+          </div>
+        `;
+        orderedP1.forEach((q, idx) => {
+          const displayNum = idx + 1;
+          const userAns = state.answers.part1[q.id];
+          const showResult = state.submitted || (state.instantFeedback && userAns);
+
+          html += `
+            <div id="${q.id}" class="question-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200 scroll-mt-36 transition">
+              <div class="flex items-start gap-3 mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold text-xs shrink-0 border border-blue-100">Câu ${displayNum}</span>
+                <p class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">${q.text}</p>
+              </div>
+              ${renderTableHTML(q.table)}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+                ${Object.entries(q.options).map(([key, val]) => {
+                  const isSelected = userAns === key;
+                  const isCorrectOpt = key === q.answer;
+                  let btnClass = 'border-slate-200 bg-slate-50/50 hover:bg-blue-50 hover:border-blue-300 text-slate-700';
+                  let badgeClass = 'bg-white border-slate-300 text-slate-600';
+
+                  if (showResult) {
+                    if (isCorrectOpt) {
+                      btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-medium';
+                      badgeClass = 'bg-emerald-500 border-emerald-500 text-white';
+                    } else if (isSelected && !isCorrectOpt) {
+                      btnClass = 'border-rose-500 bg-rose-50 text-rose-900';
+                      badgeClass = 'bg-rose-500 border-rose-500 text-white';
+                    } else {
+                      btnClass = 'border-slate-200 bg-slate-50 text-slate-400 opacity-75';
+                    }
+                  } else if (isSelected) {
+                    btnClass = 'border-blue-500 bg-blue-50 text-blue-900 font-medium ring-1 ring-blue-500';
+                    badgeClass = 'bg-blue-600 border-blue-600 text-white';
+                  }
+
+                  return `
+                    <button type="button" data-p1-id="${q.id}" data-val="${key}" ${state.submitted ? 'disabled' : ''}
+                      class="p1-opt-btn flex items-start gap-3 p-3 rounded-xl border text-left text-sm transition ${btnClass} ${state.submitted ? 'cursor-default' : 'cursor-pointer'}">
+                      <span class="w-6 h-6 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${badgeClass}">${key}</span>
+                      <span class="leading-snug">${val}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${showResult ? `
+                <div class="mt-3 text-xs font-semibold flex items-center gap-1.5 ${userAns === q.answer ? 'text-emerald-600' : 'text-rose-600'}">
+                  ${userAns === q.answer
+                    ? '✓ Chính xác!'
+                    : (userAns ? `✗ Chưa đúng. Đáp án đúng là: ${q.answer}` : `• Chưa chọn. Đáp án đúng là: ${q.answer}`)}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        });
+      }
+
+      // --- PHẦN II ---
+      if (showP2) {
+        html += `
+          <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-5 py-3.5 rounded-2xl shadow-sm ${showP1 ? 'mt-8' : ''}">
+            <h2 class="font-bold text-base sm:text-lg">PHẦN II: CÂU HỎI TRẮC NGHIỆM ĐÚNG / SAI (10 câu)</h2>
+            <p class="text-xs text-indigo-100 mt-0.5">Trong mỗi ý a), b), c), d) ở mỗi câu, chọn Đúng (Đ) hoặc Sai (S).</p>
+          </div>
+        `;
+        orderedP2.forEach((q, idx) => {
+          const displayNum = idx + 1;
+          const userObj = state.answers.part2[q.id] || {};
+          html += `
+            <div id="${q.id}" class="question-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200 scroll-mt-36">
+              <div class="flex items-start gap-3 mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-xs shrink-0 border border-indigo-100">Câu ${displayNum}</span>
+                <p class="text-sm sm:text-base font-medium text-slate-800">${q.text}</p>
+              </div>
+              ${q.passage ? `<div class="my-3 p-4 bg-slate-50 border-l-4 border-indigo-500 rounded-r-xl text-sm text-slate-700 leading-relaxed italic">${q.passage}</div>` : ''}
+              ${renderTableHTML(q.table)}
+              ${q.chartId ? `
+                <div class="my-4 bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+                  <p class="text-center font-bold text-xs sm:text-sm text-slate-800 mb-3">${q.chartTitle}</p>
+                  <div class="relative h-64 sm:h-72 w-full">
+                    <canvas id="${q.chartId}"></canvas>
+                  </div>
+                  <p class="text-right text-[11px] italic text-slate-500 mt-2">${q.chartSource}</p>
+                </div>
+              ` : ''}
+              <div class="mt-4 divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+                ${q.items.map(item => {
+                  const uVal = userObj[item.key];
+                  const showItemRes = state.submitted || (state.instantFeedback && uVal);
+                  const isCorrect = uVal === item.answer;
+
+                  return `
+                    <div class="p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white hover:bg-slate-50/50 transition">
+                      <div class="text-sm text-slate-800 flex-1 leading-snug">
+                        <span class="font-bold text-indigo-600 mr-1">${item.key})</span> ${item.text}
+                        ${showItemRes ? `
+                          <span class="ml-2 inline-block text-xs font-bold ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">
+                            (${isCorrect ? '✓ Đúng' : `✗ Sai - Đáp án: ${item.answer === 'Đ' ? 'Đúng' : 'Sai'}`})
+                          </span>
+                        ` : ''}
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        ${['Đ', 'S'].map(choice => {
+                          const label = choice === 'Đ' ? 'Đúng' : 'Sai';
+                          const selected = uVal === choice;
+                          let cls = 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+                          if (showItemRes) {
+                            if (choice === item.answer) {
+                              cls = 'bg-emerald-500 text-white border-emerald-500 font-bold';
+                            } else if (selected && choice !== item.answer) {
+                              cls = 'bg-rose-500 text-white border-rose-500 font-bold';
+                            } else {
+                              cls = 'bg-slate-50 text-slate-300 border-slate-200';
+                            }
+                          } else if (selected) {
+                            cls = choice === 'Đ'
+                              ? 'bg-emerald-600 text-white border-emerald-600 font-bold'
+                              : 'bg-rose-600 text-white border-rose-600 font-bold';
+                          }
+                          return `
+                            <button type="button" data-p2-id="${q.id}" data-item="${item.key}" data-val="${choice}" ${state.submitted ? 'disabled' : ''}
+                              class="p2-opt-btn px-3.5 py-1.5 rounded-lg border text-xs font-semibold transition ${cls} ${state.submitted ? 'cursor-default' : 'cursor-pointer'}">
+                              ${label}
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      // --- PHẦN III ---
+      if (showP3) {
+        html += `
+          <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-5 py-3.5 rounded-2xl shadow-sm ${(showP1 || showP2) ? 'mt-8' : ''}">
+            <h2 class="font-bold text-base sm:text-lg">PHẦN III: CÂU HỎI TRẢ LỜI NGẮN (8 câu)</h2>
+            <p class="text-xs text-emerald-100 mt-0.5">Nhập kết quả số (chấp nhận cả dấu phẩy "," và dấu chấm ".").</p>
+          </div>
+        `;
+        orderedP3.forEach((q, idx) => {
+          const displayNum = idx + 1;
+          const userVal = state.answers.part3[q.id] || '';
+          const showRes = state.submitted || (state.instantFeedback && userVal.trim() !== '');
+          const correct = isPart3Correct(q.id, userVal, q.answer);
+
+          html += `
+            <div id="${q.id}" class="question-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200 scroll-mt-36">
+              <div class="flex items-start gap-3 mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-bold text-xs shrink-0 border border-emerald-100">Câu ${displayNum}</span>
+                <p class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">${q.text}</p>
+              </div>
+              ${renderTableHTML(q.table)}
+              <div class="mt-4 flex flex-wrap items-center gap-3">
+                <div class="relative w-full sm:w-56">
+                  <input type="text" inputmode="decimal" data-p3-id="${q.id}" value="${userVal}" ${state.submitted ? 'disabled' : ''}
+                    placeholder="Nhập đáp số..."
+                    class="p3-input w-full px-4 py-2.5 rounded-xl border text-sm font-semibold outline-none transition
+                    ${showRes
+                      ? (correct ? 'border-emerald-500 bg-emerald-50 text-emerald-800' : 'border-rose-500 bg-rose-50 text-rose-800')
+                      : 'border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100'}">
+                </div>
+                ${q.unit ? `<span class="text-sm font-medium text-slate-500">${q.unit}</span>` : ''}
+                ${showRes ? `
+                  <span class="text-xs font-bold ${correct ? 'text-emerald-600' : 'text-rose-600'}">
+                    ${correct ? '✓ Chính xác!' : `✗ Chưa đúng. Đáp án đúng: ${q.answer.replace('.', ',')}`}
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      container.innerHTML = html;
+      initCharts();
+      attachQuestionEvents();
+      updateSidebarAndProgress();
+    }
+
+    // =========================================================
+    // GẮN SỰ KIỆN CHO CÂU HỎI
+    // =========================================================
+    function attachQuestionEvents() {
+      // Phần I
+      document.querySelectorAll('.p1-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.submitted) return;
+          const id = btn.dataset.p1Id;
+          const val = btn.dataset.val;
+          state.answers.part1[id] = val;
+          saveState();
+          renderQuestions();
+        });
+      });
+
+      // Phần II
+      document.querySelectorAll('.p2-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.submitted) return;
+          const id = btn.dataset.p2Id;
+          const item = btn.dataset.item;
+          const val = btn.dataset.val;
+          if (!state.answers.part2[id]) state.answers.part2[id] = {};
+          state.answers.part2[id][item] = val;
+          saveState();
+          renderQuestions();
+        });
+      });
+
+      // Phần III
+      document.querySelectorAll('.p3-input').forEach(input => {
+        input.addEventListener('input', (e) => {
+          if (state.submitted) return;
+          const id = e.target.dataset.p3Id;
+          state.answers.part3[id] = e.target.value;
+          saveState();
+          updateSidebarAndProgress();
+        });
+        input.addEventListener('change', () => {
+          if (state.instantFeedback) renderQuestions();
+        });
+      });
+    }
+
+    // =========================================================
+    // CẬP NHẬT BẢNG TIẾN ĐỘ (NAVIGATION GRID)
+    // =========================================================
+    function getQuestionStatus(type, q) {
+      if (type === 'p1') {
+        const u = state.answers.part1[q.id];
+        if (!u) return state.submitted ? 'wrong' : 'unanswered';
+        if (state.submitted || state.instantFeedback) return u === q.answer ? 'correct' : 'wrong';
+        return 'answered';
+      }
+      if (type === 'p2') {
+        const uObj = state.answers.part2[q.id] || {};
+        const count = Object.keys(uObj).length;
+        if (count === 0) return state.submitted ? 'wrong' : 'unanswered';
+        if (state.submitted || (state.instantFeedback && count === 4)) {
+          const allCorrect = q.items.every(it => uObj[it.key] === it.answer);
+          return allCorrect ? 'correct' : 'wrong';
+        }
+        return 'answered';
+      }
+      if (type === 'p3') {
+        const u = state.answers.part3[q.id] || '';
+        if (u.trim() === '') return state.submitted ? 'wrong' : 'unanswered';
+        if (state.submitted || state.instantFeedback) {
+          return isPart3Correct(q.id, u, q.answer) ? 'correct' : 'wrong';
+        }
+        return 'answered';
+      }
+      return 'unanswered';
+    }
+
+    function statusToClass(st) {
+      switch (st) {
+        case 'correct': return 'bg-emerald-500 text-white border-emerald-600';
+        case 'wrong': return 'bg-rose-500 text-white border-rose-600';
+        case 'answered': return 'bg-blue-500 text-white border-blue-600';
+        default: return 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+      }
+    }
+
+    function updateSidebarAndProgress() {
+      let answeredTotal = 0;
+      answeredTotal += Object.keys(state.answers.part1).length;
+      part2Questions.forEach(q => {
+        if (Object.keys(state.answers.part2[q.id] || {}).length === 4) answeredTotal++;
+      });
+      part3Questions.forEach(q => {
+        if ((state.answers.part3[q.id] || '').trim() !== '') answeredTotal++;
+      });
+
+      const pct = Math.round((answeredTotal / 58) * 100);
+      document.getElementById('sidebar-progress-text').textContent = `${answeredTotal}/58 đã làm`;
+      document.getElementById('sidebar-progress-bar').style.width = `${pct}%`;
+      document.getElementById('footer-answered-count').textContent = answeredTotal;
+
+      // Render grid
+      const gridContainer = document.getElementById('nav-grid-container');
+      const sections = [
+        { title: 'Phần I: Trắc nghiệm (40)', type: 'p1', list: getOrderedQuestions(part1Questions, state.order?.part1) },
+        { title: 'Phần II: Đúng / Sai (10)', type: 'p2', list: getOrderedQuestions(part2Questions, state.order?.part2) },
+        { title: 'Phần III: Trả lời ngắn (8)', type: 'p3', list: getOrderedQuestions(part3Questions, state.order?.part3) }
+      ];
+
+      gridContainer.innerHTML = sections.map(sec => `
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">${sec.title}</p>
+          <div class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-8 gap-1.5">
+            ${sec.list.map((q, idx) => {
+              const st = getQuestionStatus(sec.type, q);
+              return `
+                <button type="button" data-jump="${q.id}" data-sec="${sec.type}"
+                  class="jump-btn h-8 rounded-lg border text-xs font-bold transition ${statusToClass(st)}">
+                  ${idx + 1}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.jump;
+          const sec = btn.dataset.sec;
+          // Nếu đang ở tab khác thì chuyển tab
+          const neededTab = sec === 'p1' ? 'part1' : (sec === 'p2' ? 'part2' : 'part3');
+          if (state.currentTab !== 'all' && state.currentTab !== neededTab) {
+            state.currentTab = neededTab;
+            updateTabUI();
+            renderQuestions();
+          }
+          setTimeout(() => {
+            const el = document.getElementById(targetId);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 50);
+        });
+      });
+    }
+
+    // =========================================================
+    // TÍNH ĐIỂM & NỘP BÀI
+    // =========================================================
+    function calculateAndShowScore() {
+      let p1Correct = 0;
+      part1Questions.forEach(q => {
+        if (state.answers.part1[q.id] === q.answer) p1Correct++;
+      });
+
+      let p2ItemsCorrect = 0;
+      part2Questions.forEach(q => {
+        const uObj = state.answers.part2[q.id] || {};
+        q.items.forEach(it => {
+          if (uObj[it.key] === it.answer) p2ItemsCorrect++;
+        });
+      });
+
+      let p3Correct = 0;
+      part3Questions.forEach(q => {
+        if (isPart3Correct(q.id, state.answers.part3[q.id], q.answer)) p3Correct++;
+      });
+
+      // Điểm từng phần theo thang 10
+      const p1Score10 = (p1Correct / 40) * 10;
+      const p2Score10 = (p2ItemsCorrect / 40) * 10;
+      const p3Score10 = (p3Correct / 8) * 10;
+
+      // Điểm tổng trung bình có trọng số (hoặc chia đều theo số câu: 40 + 40 + 8 = 88 đơn vị, hoặc tỉ lệ 4:4:2)
+      const totalScore10 = (p1Score10 * 0.4 + p2Score10 * 0.4 + p3Score10 * 0.2);
+
+      document.getElementById('score-total-10').textContent = totalScore10.toFixed(2);
+      document.getElementById('score-p1-correct').textContent = p1Correct;
+      document.getElementById('score-p1-pts').textContent = `${p1Score10.toFixed(2)} / 10 điểm`;
+      document.getElementById('score-p2-correct').textContent = p2ItemsCorrect;
+      document.getElementById('score-p2-pts').textContent = `${p2Score10.toFixed(2)} / 10 điểm`;
+      document.getElementById('score-p3-correct').textContent = p3Correct;
+      document.getElementById('score-p3-pts').textContent = `${p3Score10.toFixed(2)} / 10 điểm`;
+
+      document.getElementById('result-banner').classList.remove('hidden');
+    }
+
+    function submitQuiz() {
+      showConfirmModal(
+        'Nộp bài & Chấm điểm',
+        'Bạn có chắc chắn muốn nộp bài để hệ thống chấm điểm và hiển thị đáp án chi tiết?',
+        () => {
+          state.submitted = true;
+          isTimerRunning = false;
+          saveState();
+          updateTimerUI();
+          calculateAndShowScore();
+          renderQuestions();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      );
+    }
+
+    function resetQuiz() {
+      showConfirmModal(
+        'Làm lại từ đầu',
+        'Tất cả câu trả lời hiện tại và thời gian làm bài sẽ được xóa để bạn bắt đầu lại.',
+        () => {
+          state.submitted = false;
+          state.answers = { part1: {}, part2: {}, part3: {} };
+          state.secondsElapsed = 0;
+          isTimerRunning = true;
+          saveState();
+          document.getElementById('result-banner').classList.add('hidden');
+          updateTimerUI();
+          renderQuestions();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      );
+    }
+
+    // Modal helper
+    let modalCallback = null;
+    function showConfirmModal(title, message, onConfirm) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      modalCallback = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function updateTabUI() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === state.currentTab) {
+          btn.className = 'tab-btn nav-btn-active whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition border border-transparent';
+        } else {
+          btn.className = 'tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition border border-slate-200';
+        }
+      });
+    }
+
+    // =========================================================
+    // KHỞI TẠO ỨNG DỤNG
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+
+      // Đồng bộ UI toggle
+      const toggle = document.getElementById('instant-feedback-toggle');
+      toggle.checked = state.instantFeedback;
+      toggle.addEventListener('change', (e) => {
+        state.instantFeedback = e.target.checked;
+        saveState();
+        renderQuestions();
+      });
+
+      // Tab buttons
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentTab = btn.dataset.tab;
+          saveState();
+          updateTabUI();
+          renderQuestions();
+        });
+      });
+
+      // Timer buttons
+      document.getElementById('timer-toggle').addEventListener('click', () => {
+        isTimerRunning = !isTimerRunning;
+        updateTimerUI();
+      });
+      document.getElementById('timer-reset').addEventListener('click', () => {
+        state.secondsElapsed = 0;
+        saveState();
+        updateTimerUI();
+      });
+
+      // Submit & Reset buttons
+      document.getElementById('btn-submit-sidebar').addEventListener('click', submitQuiz);
+      document.getElementById('btn-submit-bottom').addEventListener('click', submitQuiz);
+      document.getElementById('btn-reset-sidebar').addEventListener('click', resetQuiz);
+      document.getElementById('btn-reset-bottom').addEventListener('click', resetQuiz);
+
+      // Shuffle & Restore Order buttons
+      document.getElementById('btn-shuffle').addEventListener('click', handleShuffleQuestions);
+      document.getElementById('btn-restore-order').addEventListener('click', handleRestoreOrder);
+
+      // Modal buttons
+      document.getElementById('modal-cancel').addEventListener('click', () => {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        modalCallback = null;
+      });
+      document.getElementById('modal-confirm').addEventListener('click', () => {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        if (modalCallback) modalCallback();
+        modalCallback = null;
+      });
+
+      // Khởi chạy
+      updateTabUI();
+      updateRestoreOrderBtnUI();
+      updateTimerUI();
+      startTimer();
+      if (state.submitted) calculateAndShowScore();
+      renderQuestions();
+    });
+  </script>
+</body>
+</html>
